@@ -1,0 +1,3 @@
+{{- $src := .Destination -}}
+{{- with .Page.Resources.Get $src }}{{ $src = (.Fit "1440x1440").RelPermalink }}{{ end -}}
+<img src="{{ $src }}" alt="{{ .Text }}" />

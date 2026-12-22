@@ -1,0 +1,14 @@
+{{ define "main" }}
+<header>
+    <h1>{{ .Title }}</h1>
+    {{ with .Date }}{{ if not .IsZero }}<div class="meta">{{ .Format "Jan 02 2006" }}</div>{{ end }}{{ end }}
+</header>
+{{ range .Params.images }}
+{{ with $.Resources.Get . }}{{ with .Fit "1440x1440" }}
+<div class="hero-image">
+    <img src="{{ .RelPermalink }}" width="{{ .Width }}" height="{{ .Height }}" alt="" />
+</div>
+{{ end }}{{ end }}
+{{ end }}
+<article>{{ .Content }}</article>
+{{ end }}
