@@ -1,8 +1,8 @@
 ---
 title: "Cosmology: Chainguard in Big Bang"
 description: "Breaking free from the chains of Iron Bank"
-date: "Apr 01 2024"
-image: "chainguard.jpg"
+date: 2024-04-01
+images: ["chainguard.jpg"]
 ---
 
 Containers are pretty cool. Several years ago, I first learned about them during an internship with my university's IT department.
@@ -13,7 +13,7 @@ My boss was a huge Raspberry Pi fan and often left several around the office for
 
 A few weeks later, we had a handful of Raspberry Pis preloaded with the employee web portal, ready to be deployed. The performance could have been better, but the devices worked fine for their intended purpose. After deploying several Pis, we noticed that users were overloading the devices by opening other apps and visiting different websites. Cheap, enterprise IoT management is more or less what we need to solve our problems. That's what led us to [balenaCloud](https://www.balena.io/cloud).
 
-![balenaCloud](/balenaCloud.jpg)
+![balenaCloud](balenaCloud.jpg)
 
 As "the container-based platform for deploying IoT fleets," balenaCloud soon became our go-to solution for delivering value via IoT devices. I ended up leading development for several IoT projects on the campus: the employee timestation kiosks, [CUPS (AirPlay) adapters for legacy printers](https://github.com/willswire/balenaPrint), and [digital signage solutions](https://github.com/willswire/balena-dashboards). These projects leveraged Balena's opinionated approach to deploying software to IoT devices: containers.
 
@@ -23,7 +23,7 @@ After graduating college and entering Active Duty as a Cyber Officer, I quickly 
 
 During a virtual onboarding course with Platform One, I learned about [Iron Bank](https://p1.dso.mil/services/iron-bank), the DoD's source for hardened containers. These hardened containers allow applications to run within an environment (typically a Kubernetes cluster) that meets authority-to-operate (ATO) compliance controls.[^1]
 
-![Iron Bank Value Stream](/ibvs.jpg)
+![Iron Bank Value Stream](ibvs.jpg)
 
 About a year after discovering Iron Bank, I wound up at the 90th Cyberspace Operations Squadron. One of the only organic software development squadrons in the entire Air Force, it wasn't long before I recognized several Iron Bank images referenced in our CI/CD YAMLs.
 

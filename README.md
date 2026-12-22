@@ -4,5 +4,16 @@ My [personal website](https://willswire.com) is:
 
 - written in Markdown
 - designed by [Coastal Leaf](https://coastalleaf.co)
-- built with [pandoc](https://pandoc.org/) via [just](https://just.systems/)
+- built with [Hugo](https://gohugo.io)
 - deployed on [Cloudflare Workers](https://workers.cloudflare.com)
+
+## Writing
+
+Run `hugo server` to preview the site.
+
+- **New post:** create `content/writing/<slug>/index.md`, with its pictures beside it. It is served at `/<slug>/`, and the writing list and feed pick it up.
+- **New book:** add an entry to `content/reading/index.md` and its cover to `content/reading/covers/`.
+
+## Publishing
+
+Cloudflare Workers Builds publishes every push to `main`. `wrangler.jsonc` holds the build command, so the dashboard needs only the deploy command (`npx wrangler deploy`) and a pinned `HUGO_VERSION`.

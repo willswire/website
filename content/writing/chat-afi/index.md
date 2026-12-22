@@ -1,7 +1,7 @@
 ---
 title: "ChatAFI: Embedding Air Force Publications into ChatGPT"
-pubDate: "Aug 13 2023"
-image: "chat-afi.jpg"
+date: 2023-08-13
+images: ["chat-afi.jpg"]
 ---
 
 > **January 2024**: The ChatAFI ChatGPT Plugin has been deprecated in favor of the latest update to [AFI Explorer](https://afiexplorer.com)

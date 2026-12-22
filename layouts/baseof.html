@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+        <title>{{ if not .IsHome }}{{ .Title }} - {{ end }}{{ site.Title }}</title>
+        <meta name="description" content="{{ .Description | default site.Params.description }}" />
+        <meta name="author" content="Will Walker" />
+        <link rel="canonical" href="{{ .Permalink }}" />
+        <link rel="alternate" type="application/rss+xml" title="{{ site.Title }}" href="/writing/index.xml" />
+        <link rel="stylesheet" href="/style.css" />
+        {{ partial "opengraph.html" . }}
+        {{ partial "twitter_cards.html" . }}
+    </head>
+    <body>
+        <div class="site-header">
+            <div class="site-title">{{ site.Title }}</div>
+            <input type="checkbox" id="menu-toggle" class="menu-toggle" />
+            <label for="menu-toggle" class="burger-menu" aria-label="Toggle navigation menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </label>
+            <nav>
+                <a href="/">home</a>
+                <a href="/writing/">writing</a>
+                <a href="/reading/">reading</a>
+            </nav>
+        </div>
+
+        {{ block "main" . }}{{ end }}
+
+        <footer>
+            <p>
+                <a
+                    href="https://www.google.com/search?q=1+Corinthians+10:31"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    ><em>soli deo gloria</em></a
+                >
+            </p>
+        </footer>
+    </body>
+</html>

@@ -1,7 +1,7 @@
 ---
 title: "Connection"
-date: "Nov 28 2025"
-image: "connection.webp"
+date: 2025-11-28
+images: ["connection.webp"]
 ---
 
 After finishing Thanksgiving dinner, my dad and I turned on the Baltimore Ravens football game.
