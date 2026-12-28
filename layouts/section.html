@@ -1,0 +1,9 @@
+{{ define "main" }}
+<article>
+    <ul>
+        {{ range .Pages.ByDate.Reverse }}
+        <li><code>{{ .Date.Format "Jan 02 2006" }}</code> <a href="{{ .RelPermalink }}">{{ .Title }}</a></li>
+        {{ end }}
+    </ul>
+</article>
+{{ end }}

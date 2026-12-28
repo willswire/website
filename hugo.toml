@@ -1,0 +1,19 @@
+baseURL = "https://willswire.com/"
+title = "WILL'S WIRE"
+disableKinds = ["taxonomy", "term"]
+
+[params]
+description = "Software engineering insights, cloud architecture, and technical writing by Will Walker"
+
+# Posts live in content/writing but are served from the root, e.g. /connection/
+[permalinks.page]
+writing = "/:contentbasename/"
+
+# One feed, for posts: /writing/index.xml
+[outputs]
+home = ["html"]
+section = ["html", "rss"]
+
+[markup]
+goldmark.renderer.unsafe = true # allow embeds, e.g. <iframe>
+highlight.codeFences = false
