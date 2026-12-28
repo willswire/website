@@ -24,7 +24,7 @@ To begin the quest, I started by purchasing a new domain. Sticking with the [Sta
 
 Now that we have a domain registered, it's time to procure valid certificates for use with Istio! Utilizing Cloudflare's free [Origin CA](https://blog.cloudflare.com/cloudflare-ca-encryption-origin/) gives us a certificate and private key in minutes. As shown in the diagram below, origin CA certificates allow traffic encryption between Cloudflare and the origin Istio gateway in our cluster.
 
-![Will's Wire](https://assets.willswire.com/blog/cosmology-mtls/strict-ssl-connection.png)
+![Will's Wire](strict-ssl-connection.png)
 
 When updating the values in our Big Bang configurations, we provide the newly provisioned origin CA certificate (shown in orange) private key under `istio.gateways.public.tls` and the certificate under `istio.gateways.public.cert`.
 
@@ -32,7 +32,7 @@ When updating the values in our Big Bang configurations, we provide the newly pr
 
 Now that we can establish secure, trusted communications between visitors and applications on our cluster, only one thing remains! Nothing currently prevents direct traffic to the public IP address of our Istio gateway. We must guarantee requests to our cluster come _only_ from the Cloudflare network. This authentication becomes particularly important when employing the [Cloudflare Web Application Firewall (WAF)](https://blog.cloudflare.com/waf-for-everyone/) for shielding our services. Together with the WAF, we can ensure that _all traffic_ is evaluated before receiving a response from our Istio gateway.
 
-![Will's Wire](https://assets.willswire.com/blog/cosmology-mtls/mtls.png)
+![Will's Wire](mtls.png)
 
 Enabling [Authenticated Origin Pulls/Mutual TLS](https://blog.cloudflare.com/protecting-the-origin-with-tls-authenticated-origin-pulls/) for the `tatooine.dev` domain is the first, crucial step for restricting traffic to our cluster. Like provisioning Origin CA certificates, this is simple via the administration portal in Cloudflare. If you're unfamiliar with the concept of mTLS, I highly suggest reading the following [blog post](https://www.cloudflare.com/learning/access-management/what-is-mutual-tls/) (yet another Cloudflare link).
 
@@ -65,11 +65,11 @@ data:
 
 After modifying the template and providing the key, certificate, and certificate authority values to Istio, I could confirm that only traffic to the `tatooine.dev` domain was allowed to pass back to the cluster. After creating an entry in my `/etc/hosts` with the public IP address of the Istio gateway, trying to access the IP directly resulted in the following (good!) error:
 
-![Will's Wire](https://assets.willswire.com/blog/cosmology-mtls/good-error.png)
+![Will's Wire](good-error.png)
 
 Now that traffic is required to originate from Cloudflare servers, managing the necessary [access policies](https://developers.cloudflare.com/cloudflare-one/policies/access/policy-management/) becomes easy. For now, I only want to allow access for myself, and I can supply my email address along with the configuration of a one-time pin to enable authentication.
 
-![Will's Wire](https://assets.willswire.com/blog/cosmology-mtls/zt.png)
+![Will's Wire](zt.png)
 
 Now we have a K8s cluster running Big Bang in a secure environment with Zero Trust access controls! Traffic is encrypted end-to-end and is only accepted when originating from Cloudflare data centers, providing us the added capability to manage authorization policies on the fly.
 

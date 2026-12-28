@@ -18,7 +18,7 @@ As someone who enjoys deploying microservices at the edge, it was painful for me
 
 ## 🎰 Push button, get embeddings
 
-![Will's Wire](https://assets.willswire.com/blog/chatafi/pipeline.jpeg)
+![Will's Wire](pipeline.jpeg)
 
 Before parsing the PDFs in my pipeline, I needed to download them. Recognizing that both of these tasks could be executed at the same time, I configured the `download` and `parse` jobs within my pipeline to run in [parallel](tab:https://docs.gitlab.com/ee/ci/yaml/#parallel). Because every parallel job has a `CI_NODE_INDEX` and `CI_NODE_TOTAL`, I was able to [coordinate](tab:https://gitlab.com/willswire/chat-afi/-/blob/v0.0.1/collector/src/download.js?ref_type=tags#L32) functions across jobs.
 
@@ -30,7 +30,7 @@ With all the necessary pieces in place, the embeddings for 1K+ publications now 
 
 ## 🔌 Plug it in
 
-![Will's Wire](https://assets.willswire.com/blog/chatafi/plugin.png)
+![Will's Wire](plugin.png)
 
 Now that the embeddings are globally available via Cloudflare's network, making them _usable_ is another story. Eventually creating an API which speaks directly with [AFI Explorer](tab:https://apps.apple.com/us/app/afi-explorer/id1564964107) is the goal, but to get this in the hands of users more quickly, I turned to [ChatGPT plugins](tab:https://openai.com/blog/chatgpt-plugins). Modifying the example linked from above, I created a [plugin](tab:https://gitlab.com/willswire/chat-afi/-/blob/v0.0.1/plugin) which is now publicly available for ChatGPT Plus subscribers. Simply visit the plugin store, install ChatAFI, and let me know what you think!
 
