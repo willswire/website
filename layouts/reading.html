@@ -1,20 +1,19 @@
 {{ define "main" }}
-<article>
-    {{ $books := .Params.books }}
-    {{ $years := slice }}
-    {{ range $books }}{{ $years = $years | append .year }}{{ end }}
-    {{ range $year := uniq $years }}
-    <h3>{{ $year }}</h3>
-    <ul>
-        {{ range where $books "year" $year }}
-        {{ $cover := ($.Resources.Get (printf "covers/%s" .cover)).Fit "400x600" }}
-        <li>
-            <a href="https://www.amazon.com/s?k={{ printf "%s %s" .title .author }}" target="_blank" rel="noopener noreferrer"
-                ><img src="{{ $cover.RelPermalink }}" width="{{ $cover.Width }}" height="{{ $cover.Height }}" loading="lazy" alt="{{ .title }}"
-            /></a>
-        </li>
-        {{ end }}
-    </ul>
+<h1>{{ .Title }}</h1>
+{{ $books := .Params.books }}
+{{ $years := slice }}
+{{ range $books }}{{ $years = $years | append .year }}{{ end }}
+{{ range $year := uniq $years }}
+<h2><time>{{ $year }}</time></h2>
+<ul class="shelf">
+    {{ range where $books "year" $year }}
+    {{ $cover := ($.Resources.Get (printf "covers/%s" .cover)).Fit "400x600" }}
+    <li>
+        <a href="https://www.amazon.com/s?k={{ printf "%s %s" .title .author }}"
+            ><img src="{{ $cover.RelPermalink }}" width="{{ $cover.Width }}" height="{{ $cover.Height }}" loading="lazy" alt="{{ .title }}, by {{ .author }}"
+        /></a>
+    </li>
     {{ end }}
-</article>
+</ul>
+{{ end }}
 {{ end }}

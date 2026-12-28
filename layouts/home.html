@@ -1,3 +1,6 @@
 {{ define "main" }}
-<article>{{ .Content }}</article>
+{{ .Content }}
+<h2>Latest writing</h2>
+{{ partial "posts.html" (first 3 (site.GetPage "/writing").Pages.ByDate.Reverse) }}
+<p><a href="/writing/">All writing</a></p>
 {{ end }}

@@ -1,0 +1,6 @@
+{{- /* A list of posts, newest first. Takes a collection of pages. */ -}}
+<ul class="posts">
+    {{ range .ByDate.Reverse }}
+    <li>{{ partial "date.html" . }}<a href="{{ .RelPermalink }}">{{ .Title }}</a></li>
+    {{ end }}
+</ul>

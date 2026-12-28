@@ -1,3 +1,7 @@
-{{- $src := .Destination -}}
-{{- with .Page.Resources.Get $src }}{{ $src = (.Fit "1440x1440").RelPermalink }}{{ end -}}
-<img src="{{ $src }}" alt="{{ .Text }}" />
+{{- with .Page.Resources.Get .Destination -}}
+{{- with .Fit "1440x1440" -}}
+<img src="{{ .RelPermalink }}" width="{{ .Width }}" height="{{ .Height }}" loading="lazy" alt="{{ $.Text }}" />
+{{- end -}}
+{{- else -}}
+<img src="{{ .Destination }}" alt="{{ .Text }}" />
+{{- end -}}

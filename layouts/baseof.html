@@ -13,32 +13,22 @@
         {{ partial "twitter_cards.html" . }}
     </head>
     <body>
-        <div class="site-header">
-            <div class="site-title">{{ site.Title }}</div>
-            <input type="checkbox" id="menu-toggle" class="menu-toggle" />
-            <label for="menu-toggle" class="burger-menu" aria-label="Toggle navigation menu">
-                <span></span>
-                <span></span>
-                <span></span>
-            </label>
+        <header class="site-header">
+            <a class="site-title" href="/">{{ site.Title }}</a>
             <nav>
-                <a href="/">home</a>
-                <a href="/writing/">writing</a>
-                <a href="/reading/">reading</a>
+                {{- /* Posts are served from the root, so a post finds its place by section, not by address. */}}
+                {{- range slice "writing" "reading" "contact" }}
+                {{- $here := or (eq $.Section .) (eq $.RelPermalink (printf "/%s/" .)) }}
+                <a href="/{{ . }}/"{{ if $here }} aria-current="true"{{ end }}>{{ . }}</a>
+                {{- end }}
             </nav>
-        </div>
+        </header>
 
-        {{ block "main" . }}{{ end }}
+        <main>{{ block "main" . }}{{ end }}</main>
 
-        <footer>
-            <p>
-                <a
-                    href="https://www.google.com/search?q=1+Corinthians+10:31"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    ><em>soli deo gloria</em></a
-                >
-            </p>
+        <footer class="site-footer">
+            <a href="https://www.google.com/search?q=1+Corinthians+10:31"><em lang="la">soli deo gloria</em></a>
+            <a href="/writing/index.xml">feed</a>
         </footer>
     </body>
 </html>
