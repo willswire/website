@@ -30,6 +30,10 @@ For the first time, I'm starting to realize that the satisfaction I was able to 
 
 The language I write the code in matters less now. It's always been about the most effective way to communicate the ideals. With the advent of AI, we have a new tool that, if guided correctly, will write a lot of the code for us. But I think the work that we're doing is actually harder. As we move into 2027 and start to use these AI tools even more, it's going to be super important that I first think for myself. And then, in order to leverage these tools, I actually have to speak for myself.
 
+---
+
+**AI use disclosure:** I wrote this post by talking it through with Claude, Anthropic's AI model. It interviewed me by voice and put together a first draft, but that draft sounded more like Claude than like me, so we rewrote it section by section. I said what I wanted to say, and Claude shaped it into sentences. Some of the phrasing is Claude's. It also suggested cuts and looked up sources for the links and footnotes. The stories, the convictions and the final say are mine. It's a human speaking through a tool.
+
 [^1]: "It is the glory of God to conceal things, but the glory of kings is to search things out." [Proverbs 25:2](https://www.esv.org/verses/Proverbs+25:2/) (ESV)
 
 [^2]: See "Levels of Warfare" in [Air Force Doctrine Publication 1](https://www.doctrine.af.mil/Portals/61/documents/AFDP_1/AFDP-1.pdf).
