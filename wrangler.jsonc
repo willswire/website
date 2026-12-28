@@ -1,5 +1,5 @@
 {
-	"$schema": "https://unpkg.com/wrangler@4.45.0/config-schema.json",
+	"$schema": "https://unpkg.com/wrangler@4/config-schema.json",
 	"name": "website",
 	"compatibility_date": "2025-10-11",
 	"build": {
@@ -9,6 +9,8 @@
 		"directory": "./public",
 		"not_found_handling": "404-page"
 	},
+	// Required for `wrangler preview`, which Cloudflare runs on pull requests.
+	"previews": {},
 	"routes": [
 		{
 			"pattern": "willswire.com",
