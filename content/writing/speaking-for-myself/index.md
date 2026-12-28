@@ -32,7 +32,7 @@ The language I write the code in matters less now. It's always been about the mo
 
 ---
 
-**AI use disclosure:** I wrote this post by talking it through with Claude, Anthropic's AI model. It interviewed me by voice and put together a first draft, but that draft sounded more like Claude than like me, so we rewrote it section by section. I said what I wanted to say, and Claude shaped it into sentences. Some of the phrasing is Claude's. It also suggested cuts and looked up sources for the links and footnotes. The stories, the convictions and the final say are mine. It's a human speaking through a tool.
+**AI use disclosure:** I wrote this post after talking through several revisions with Claude Opus 5.6.
 
 [^1]: "It is the glory of God to conceal things, but the glory of kings is to search things out." [Proverbs 25:2](https://www.esv.org/verses/Proverbs+25:2/) (ESV)
 
