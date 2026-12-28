@@ -9,8 +9,10 @@
 		"directory": "./public",
 		"not_found_handling": "404-page"
 	},
-	// Required for `wrangler preview`, which Cloudflare runs on pull requests.
+	// Cloudflare runs `wrangler preview` on pull requests. It needs a `previews`
+	// block, and `preview_urls` gives each preview a workers.dev address.
 	"previews": {},
+	"preview_urls": true,
 	"routes": [
 		{
 			"pattern": "willswire.com",
