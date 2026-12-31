@@ -17,3 +17,5 @@ Run `hugo server` to preview the site.
 ## Publishing
 
 Cloudflare Workers Builds publishes every push to `main`. `wrangler.jsonc` holds the build command, so the dashboard needs only the deploy command (`npx wrangler deploy`) and a pinned `HUGO_VERSION`.
+
+Each build is also recorded under the repository's [deployments](https://github.com/willswire/website/deployments), with links to the site and the Cloudflare build, by `.github/workflows/deployments.yaml`.
