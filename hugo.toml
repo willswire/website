@@ -4,7 +4,7 @@ disableKinds = ["taxonomy", "term"]
 
 [params]
 description = "Software engineering insights, cloud architecture, and technical writing by Will Walker"
-images = ["profile.jpg"] # link preview for pages without their own images
+images = ["preview.png"] # link preview for pages without their own images
 
 # Posts live in content/writing but are served from the root, e.g. /connection/
 [permalinks.page]
