@@ -488,3 +488,8 @@ article h3 + ul li a:hover {
     height: 100%;
     object-fit: cover;
 }
+
+.apple-books {
+    display: inline-block;
+    margin: 1rem 0;
+}
