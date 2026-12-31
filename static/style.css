@@ -473,3 +473,46 @@ article h3 + ul li img {
         border-bottom: none;
     }
 }
+
+.book {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 0.5rem;
+    aspect-ratio: 2 / 3;
+    padding: 0.875rem 0.625rem 0.75rem 1.125rem;
+    overflow: hidden;
+    border-radius: 8px;
+    color: #fff;
+    background: linear-gradient(to right, #1f4333 0.5rem, #2b5945 0.5rem);
+    line-height: 1.25;
+    overflow-wrap: break-word;
+}
+
+.book-title {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 6;
+    overflow: hidden;
+    font-size: 0.875rem;
+    font-weight: 600;
+}
+
+.book-author {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    overflow: hidden;
+    flex-shrink: 0;
+    font-size: 0.7rem;
+    opacity: 0.8;
+}
+
+.book img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
