@@ -3,6 +3,7 @@ title: "Reading"
 description: "Books I've read on theology, philosophy, technology, and personal development from 2019 to present"
 layout: reading
 # Newest first. `olid` is the Open Library edition whose cover is shown.
+# `scan` shows the cover of an archive.org copy instead, for editions with no cover of their own.
 books:
   - title: "Quantum Physics For Dummies"
     author: "Andrew Zimmerman Jones"
@@ -213,6 +214,7 @@ books:
     author: "Scott Sauls"
     year: 2022
     olid: OL31060513M
+    scan: jesusoutsideline0000saul
 
   - title: "A Promised Land"
     author: "Barack Obama"

@@ -12,8 +12,11 @@
                 {{- /* The plain cover: it shows until Open Library's loads, and stays if there is none. */}}
                 <span class="book-title">{{ index (split .title ":") 0 | replaceRE ` *\(.*\)` "" }}</span>
                 <span class="book-author">{{ .author }}</span>
-                {{- with .olid }}
-                <img src="https://covers.openlibrary.org/b/olid/{{ . }}-L.jpg?default=false" loading="lazy" alt="" onerror="this.remove()" />
+                {{- $cover := "" }}
+                {{- with .olid }}{{ $cover = printf "https://covers.openlibrary.org/b/olid/%s-L.jpg?default=false" . }}{{ end }}
+                {{- with .scan }}{{ $cover = printf "https://archive.org/download/%s/page/cover_w500_h500.jpg" . }}{{ end }}
+                {{- with $cover }}
+                <img src="{{ . }}" loading="lazy" alt="" onerror="this.remove()" />
                 {{- end }}
             </a>
         </li>
