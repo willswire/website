@@ -2,7 +2,8 @@
 title: "Speak for yourself"
 description: "My coding projects used to speak for themselves. But now that code is cheap, I think it's more important that I speak for myself."
 date: 2026-12-28
-images: ["speak-for-yourself.jpg"]
+images: ["lookout-mountain.jpg"]
+caption: "Lookout Mountain, GA. October 22nd, 2026"
 ---
 
 My coding projects used to speak for themselves. But now that code is cheap, I think it's more important that I speak for myself.
