@@ -5,9 +5,10 @@
 </header>
 {{ range .Params.images }}
 {{ with $.Resources.Get . }}{{ with .Fit "1440x1440" }}
-<div class="hero-image">
+<figure class="hero-image">
     <img src="{{ .RelPermalink }}" width="{{ .Width }}" height="{{ .Height }}" alt="" />
-</div>
+    {{ with $.Params.caption }}<figcaption>{{ . }}</figcaption>{{ end }}
+</figure>
 {{ end }}{{ end }}
 {{ end }}
 <article>{{ .Content }}</article>
