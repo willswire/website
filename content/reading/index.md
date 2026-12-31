@@ -4,6 +4,66 @@ description: "Books I've read on theology, philosophy, technology, and personal 
 layout: reading
 # Newest first. Each cover is a file in covers/.
 books:
+  - title: "Quantum Physics For Dummies"
+    author: "Andrew Zimmerman Jones"
+    year: 2026
+    cover: quantum-physics.jpg
+
+  - title: "Magnifica Humanitas: On Safeguarding the Human Person in the Time of Artificial Intelligence"
+    author: "Pope Leo XIV"
+    year: 2026
+    cover: magnifica-humanitas.jpg
+
+  - title: "Still Lost: Tales from the Year 2080"
+    author: "Sam A. Miller"
+    year: 2026
+    cover: still-lost.jpg
+
+  - title: "The Soul of Desire: Discovering the Neuroscience of Longing, Beauty, and Community"
+    author: "Curt Thompson"
+    year: 2026
+    cover: soul-desire.jpg
+
+  - title: "Real Tigers (Slough House Book 3)"
+    author: "Mick Herron"
+    year: 2026
+    cover: real-tigers.jpg
+
+  - title: "Dead Lions (Slough House Book 2)"
+    author: "Mick Herron"
+    year: 2026
+    cover: dead-lions.jpg
+
+  - title: "The Freedom of Self Forgetfulness"
+    author: "Timothy Keller"
+    year: 2026
+    cover: self-forgetfulness.jpg
+
+  - title: "I See Satan Fall Like Lightning"
+    author: "René Girard"
+    year: 2026
+    cover: satan-fall.jpg
+
+  - title: "Did Adam and Eve Really Exist?: Who They Were and Why You Should Care"
+    author: "C. John Collins"
+    year: 2026
+    cover: adam-eve.jpg
+
+  - title: "The Strength of the Few (Hierarchy Book 2)"
+    author: "James Islington"
+    year: 2026
+    cover: strength-few.jpg
+
+  - title: "Crossroads: A Step-By-Step Guide Away from Addiction Study Guide"
+    author: "Edward T. Welch"
+    year: 2026
+    cover: crossroads.jpg
+
+  - title: "The Will of the Many (Hierarchy Book 1)"
+    author: "James Islington"
+    year: 2026
+    cover: will-many.jpg
+
   - title: "All Systems Red: The Murderbot Diaries"
     author: "Martha Wells"
     year: 2025
