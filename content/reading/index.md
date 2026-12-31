@@ -4,6 +4,7 @@ description: "Books I've read on theology, philosophy, technology, and personal 
 layout: reading
 # Newest first. `link` is the book's Apple Books page, and `cover` is its artwork there.
 # Books that aren't on Apple Books have neither, and show a plain cover.
+# `background` fills the space above and below an audiobook's square cover.
 books:
   - title: "Quantum Physics For Dummies"
     author: "Andrew Zimmerman Jones"
@@ -50,6 +51,9 @@ books:
   - title: "I See Satan Fall Like Lightning"
     author: "René Girard"
     year: 2026
+    link: https://books.apple.com/us/audiobook/i-see-satan-fall-like-lightning-unabridged/id1651837235
+    cover: https://is1-ssl.mzstatic.com/image/thumb/Music122/v4/de/29/2f/de292ff9-1bec-eb88-8693-bd76ff858d36/rm_image.jpg/400x600bb.jpg
+    background: black
 
   - title: "Did Adam and Eve Really Exist?: Who They Were and Why You Should Care"
     author: "C. John Collins"
@@ -78,6 +82,9 @@ books:
   - title: "Staff Engineer: Leadership beyond the management track"
     author: "Will Larson"
     year: 2026
+    link: https://books.apple.com/us/audiobook/staff-engineer-leadership-beyond-the-management-track/id1573806622
+    cover: https://is1-ssl.mzstatic.com/image/thumb/Music125/v4/4a/ee/ae/4aeeaee0-cacc-9466-3816-49bcce8d70c6/rm_image.jpg/400x600bb.jpg
+    background: "#ebebeb"
 
   - title: "All Systems Red: The Murderbot Diaries"
     author: "Martha Wells"
@@ -264,6 +271,9 @@ books:
   - title: "The Road Less Stupid"
     author: "Keith Cunningham"
     year: 2022
+    link: https://books.apple.com/us/audiobook/the-road-less-stupid-unabridged/id1396505975
+    cover: https://is1-ssl.mzstatic.com/image/thumb/Music123/v4/e1/e4/25/e1e42572-ca48-0ab2-440c-97b73696bf37/rm_image.jpg/400x600bb.jpg
+    background: white
 
   - title: "Spiritual Disciplines for the Purpose of Godliness"
     author: "Donald Whitney"

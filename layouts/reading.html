@@ -6,7 +6,7 @@
     {{ range $year := uniq $years }}
     <h3>{{ $year }}</h3>
     <ul>
-        {{ range where $books "year" $year }}
+        {{ range $book := where $books "year" $year }}
         <li>
             <a class="book"{{ with .link }} href="{{ . }}" target="_blank" rel="noopener noreferrer"{{ end }}>
                 {{- /* The plain cover: it shows until the real one loads, and stays if there is none. */}}
@@ -14,7 +14,9 @@
                 <span class="book-author">{{ .author }}</span>
                 {{- with .cover }}
                 {{- /* Cloudflare resizes and caches the cover. Only the live site has this: elsewhere the plain cover shows. */}}
-                <img src="{{ printf "/cdn-cgi/image/width=400,fit=scale-down,format=auto/%s" . }}" loading="lazy" alt="" onerror="this.remove()" />
+                {{- $fit := "fit=scale-down" }}
+                {{- with $book.background }}{{ $fit = printf "height=600,fit=pad,background=%s" (urlquery .) }}{{ end }}
+                <img src="{{ printf "/cdn-cgi/image/width=400,%s,format=auto/%s" $fit . }}" loading="lazy" alt="" onerror="this.remove()" />
                 {{- end }}
             </a>
         </li>
