@@ -9,12 +9,12 @@
 		"directory": "./public",
 		"not_found_handling": "404-page"
 	},
-	// Lets /cdn-cgi/image/ resize and cache the reading list's covers, from these
-	// places only. Previews don't support it, so they show plain covers.
+	// Lets /cdn-cgi/image/ resize and cache the reading list's covers, from Apple
+	// Books only. Previews don't support it, so they show plain covers.
 	"images": {
 		"url_transformations": {
 			"enabled": true,
-			"allowed_origins": ["covers.openlibrary.org/b/olid/", "archive.org/download/", "is1-ssl.mzstatic.com/image/thumb/"]
+			"allowed_origins": ["is1-ssl.mzstatic.com/image/thumb/"]
 		}
 	},
 	// Cloudflare runs `wrangler preview` on pull requests. It needs a `previews`

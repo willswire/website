@@ -8,14 +8,11 @@
     <ul>
         {{ range where $books "year" $year }}
         <li>
-            <a class="book" href="https://www.amazon.com/s?k={{ printf "%s %s" .title .author }}" target="_blank" rel="noopener noreferrer">
+            <a class="book"{{ with .link }} href="{{ . }}" target="_blank" rel="noopener noreferrer"{{ end }}>
                 {{- /* The plain cover: it shows until the real one loads, and stays if there is none. */}}
                 <span class="book-title">{{ index (split .title ":") 0 | replaceRE ` *\(.*\)` "" }}</span>
                 <span class="book-author">{{ .author }}</span>
-                {{- $cover := "" }}
-                {{- with .olid }}{{ $cover = printf "https://covers.openlibrary.org/b/olid/%s-L.jpg?default=false" . }}{{ end }}
-                {{- with .scan }}{{ $cover = printf "https://archive.org/download/%s/page/cover_w500_h500.jpg" . }}{{ end }}
-                {{- with $cover }}
+                {{- with .cover }}
                 {{- /* Cloudflare resizes and caches the cover. Only the live site has this: elsewhere the plain cover shows. */}}
                 <img src="{{ printf "/cdn-cgi/image/width=400,fit=scale-down,format=auto/%s" . }}" loading="lazy" alt="" onerror="this.remove()" />
                 {{- end }}
@@ -24,6 +21,7 @@
         {{ end }}
     </ul>
     {{ end }}
-    <p class="meta">Covers from <a href="https://openlibrary.org" target="_blank" rel="noopener noreferrer">Open Library</a></p>
+    {{- /* Apple's terms for using its artwork ask for this badge, unaltered, near the covers. */}}
+    <a class="apple-books" href="https://books.apple.com" target="_blank" rel="noopener noreferrer"><img src="/apple-books-badge.svg" width="141" height="40" alt="Get it on Apple Books" /></a>
 </article>
 {{ end }}
