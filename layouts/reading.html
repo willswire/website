@@ -7,14 +7,19 @@
     <h3>{{ $year }}</h3>
     <ul>
         {{ range where $books "year" $year }}
-        {{ $cover := ($.Resources.Get (printf "covers/%s" .cover)).Fit "400x600" }}
         <li>
-            <a href="https://www.amazon.com/s?k={{ printf "%s %s" .title .author }}" target="_blank" rel="noopener noreferrer"
-                ><img src="{{ $cover.RelPermalink }}" width="{{ $cover.Width }}" height="{{ $cover.Height }}" loading="lazy" alt="{{ .title }}"
-            /></a>
+            <a class="book" href="https://www.amazon.com/s?k={{ printf "%s %s" .title .author }}" target="_blank" rel="noopener noreferrer">
+                {{- /* The plain cover: it shows until Open Library's loads, and stays if there is none. */}}
+                <span class="book-title">{{ index (split .title ":") 0 | replaceRE ` *\(.*\)` "" }}</span>
+                <span class="book-author">{{ .author }}</span>
+                {{- with .olid }}
+                <img src="https://covers.openlibrary.org/b/olid/{{ . }}-L.jpg?default=false" loading="lazy" alt="" onerror="this.remove()" />
+                {{- end }}
+            </a>
         </li>
         {{ end }}
     </ul>
     {{ end }}
+    <p class="meta">Covers from <a href="https://openlibrary.org" target="_blank" rel="noopener noreferrer">Open Library</a></p>
 </article>
 {{ end }}

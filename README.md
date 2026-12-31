@@ -12,7 +12,7 @@ My [personal website](https://willswire.com) is:
 Run `hugo server` to preview the site.
 
 - **New post:** create `content/writing/<slug>/index.md`, with its pictures beside it. It is served at `/<slug>/`, and the writing list and feed pick it up.
-- **New book:** add an entry to `content/reading/index.md` and its cover to `content/reading/covers/`.
+- **New book:** add an entry to `content/reading/index.md` with its `olid`, the edition ID in its [Open Library](https://openlibrary.org) address (`openlibrary.org/books/OL31958020M`). Browsers load the cover from there. If Open Library has none, the page shows a plain cover with the title and author until someone adds one there, with no change needed here.
 
 ## Publishing
 
