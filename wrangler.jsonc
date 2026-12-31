@@ -14,7 +14,7 @@
 	"images": {
 		"url_transformations": {
 			"enabled": true,
-			"allowed_origins": ["covers.openlibrary.org/b/olid/", "archive.org/download/"]
+			"allowed_origins": ["covers.openlibrary.org/b/olid/", "archive.org/download/", "is1-ssl.mzstatic.com/image/thumb/"]
 		}
 	},
 	// Cloudflare runs `wrangler preview` on pull requests. It needs a `previews`
