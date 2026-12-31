@@ -9,6 +9,14 @@
 		"directory": "./public",
 		"not_found_handling": "404-page"
 	},
+	// Lets /cdn-cgi/image/ resize and cache the reading list's covers, from these
+	// places only. Previews don't support it, so covers load directly there.
+	"images": {
+		"url_transformations": {
+			"enabled": true,
+			"allowed_origins": ["covers.openlibrary.org/b/olid/", "archive.org/download/"]
+		}
+	},
 	// Cloudflare runs `wrangler preview` on pull requests. It needs a `previews`
 	// block, and `preview_urls` gives each preview a workers.dev address.
 	"previews": {},

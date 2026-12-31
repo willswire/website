@@ -9,14 +9,15 @@
         {{ range where $books "year" $year }}
         <li>
             <a class="book" href="https://www.amazon.com/s?k={{ printf "%s %s" .title .author }}" target="_blank" rel="noopener noreferrer">
-                {{- /* The plain cover: it shows until Open Library's loads, and stays if there is none. */}}
+                {{- /* The plain cover: it shows until the real one loads, and stays if there is none. */}}
                 <span class="book-title">{{ index (split .title ":") 0 | replaceRE ` *\(.*\)` "" }}</span>
                 <span class="book-author">{{ .author }}</span>
                 {{- $cover := "" }}
                 {{- with .olid }}{{ $cover = printf "https://covers.openlibrary.org/b/olid/%s-L.jpg?default=false" . }}{{ end }}
                 {{- with .scan }}{{ $cover = printf "https://archive.org/download/%s/page/cover_w500_h500.jpg" . }}{{ end }}
                 {{- with $cover }}
-                <img src="{{ . }}" loading="lazy" alt="" onerror="this.remove()" />
+                {{- /* Cloudflare resizes and caches the cover. Where it can't, as under `hugo server`, load the original. */}}
+                <img src="{{ printf "/cdn-cgi/image/width=400,fit=scale-down,format=auto/%s" . }}" data-original="{{ . }}" loading="lazy" alt="" onerror="this.onerror = () => this.remove(); this.src = this.dataset.original" />
                 {{- end }}
             </a>
         </li>
