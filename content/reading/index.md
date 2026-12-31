@@ -64,11 +64,6 @@ books:
     year: 2026
     cover: will-many.jpg
 
-  - title: "Staff Engineer: Leadership beyond the management track"
-    author: "Will Larson"
-    year: 2026
-    cover: staff-engineer.jpg
-
   - title: "All Systems Red: The Murderbot Diaries"
     author: "Martha Wells"
     year: 2025
