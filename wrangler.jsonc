@@ -10,7 +10,7 @@
 		"not_found_handling": "404-page"
 	},
 	// Lets /cdn-cgi/image/ resize and cache the reading list's covers, from these
-	// places only. Previews don't support it, so covers load directly there.
+	// places only. Previews don't support it, so they show plain covers.
 	"images": {
 		"url_transformations": {
 			"enabled": true,

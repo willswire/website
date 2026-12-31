@@ -16,8 +16,8 @@
                 {{- with .olid }}{{ $cover = printf "https://covers.openlibrary.org/b/olid/%s-L.jpg?default=false" . }}{{ end }}
                 {{- with .scan }}{{ $cover = printf "https://archive.org/download/%s/page/cover_w500_h500.jpg" . }}{{ end }}
                 {{- with $cover }}
-                {{- /* Cloudflare resizes and caches the cover. Where it can't, as under `hugo server`, load the original. */}}
-                <img src="{{ printf "/cdn-cgi/image/width=400,fit=scale-down,format=auto/%s" . }}" data-original="{{ . }}" loading="lazy" alt="" onerror="this.onerror = () => this.remove(); this.src = this.dataset.original" />
+                {{- /* Cloudflare resizes and caches the cover. Only the live site has this: elsewhere the plain cover shows. */}}
+                <img src="{{ printf "/cdn-cgi/image/width=400,fit=scale-down,format=auto/%s" . }}" loading="lazy" alt="" onerror="this.remove()" />
                 {{- end }}
             </a>
         </li>
