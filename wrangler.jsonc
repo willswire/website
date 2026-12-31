@@ -9,8 +9,14 @@
 		"directory": "./public",
 		"not_found_handling": "404-page"
 	},
-	// Turned off explicitly: Cloudflare keeps the last deployed setting otherwise.
-	"images": { "url_transformations": { "enabled": false } },
+	// Lets /cdn-cgi/image/ resize and cache the reading list's covers, from these
+	// places only. Previews don't support it, so they show plain covers.
+	"images": {
+		"url_transformations": {
+			"enabled": true,
+			"allowed_origins": ["covers.openlibrary.org/b/olid/", "archive.org/download/", "is1-ssl.mzstatic.com/image/thumb/"]
+		}
+	},
 	// Cloudflare runs `wrangler preview` on pull requests. It needs a `previews`
 	// block, and `preview_urls` gives each preview a workers.dev address.
 	"previews": {},
